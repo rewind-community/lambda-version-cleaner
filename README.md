@@ -21,7 +21,7 @@ sam deploy --debug \
     --profile <AWS profile to use> \
     --capabilities CAPABILITY_NAMED_IAM \
     --parameter-overrides \
-        "NumberOfVersionsToKeep=<number> \
+        "NumberOfVersionsToKeep=<number, defaults to 10> \
         AWSRegions=<comma separated list of AWS regions to delete Lambda versions from> \
         AlarmsSNSTopic=<optional input name of alarm SNS topic>" \
     --no-fail-on-empty-changeset

@@ -5,6 +5,8 @@ Description: SAM Template for Lambda that cleans up old Lambda versions
 Parameters:
   NumberOfVersionsToKeep:
     Type: Number
+    Default: 10
+    MinValue: 1
     Description: Number of latest Lambda versions to keep per Lambda function
   AWSRegions:
     Type: CommaDelimitedList
