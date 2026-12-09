@@ -5,6 +5,8 @@ Description: SAM Template for Lambda that cleans up old Lambda versions
 Parameters:
   NumberOfVersionsToKeep:
     Type: Number
+    Default: 10
+    MinValue: 1
     Description: Number of latest Lambda versions to keep per Lambda function
   AWSRegions:
     Type: CommaDelimitedList
@@ -90,13 +92,19 @@ Resources:
           PolicyDocument:
             Version: "2012-10-17"
             Statement:
-              - Effect: Allow
+              - Sid: AllowListLambda
+                Effect: Allow
                 Action:
                   - lambda:ListAliases
                   - lambda:ListFunctions
                   - lambda:ListVersionsByFunction
-                  - lambda:DeleteFunction
                 Resource: "*"
+              # Qualified ARNs only: old versions can be deleted, whole functions cannot.
+              - Sid: AllowDeleteLambdaVersions
+                Effect: Allow
+                Action:
+                  - lambda:DeleteFunction
+                Resource: !Sub "arn:${AWS::Partition}:lambda:*:${AWS::AccountId}:function:*:*"
 
   # ----------------------------------------------------------------------------
   # AWS::CloudWatch::Alarm
